@@ -1,9 +1,11 @@
 Welcome to the CueSport-Scoreboard wiki!
 
 Using the following control panel, you can customize a web-overlay for your OBS streams, allowing you to keep an active scoreboard for your games.
+
 ![image](https://github.com/user-attachments/assets/7fa559f5-281d-4969-9259-938fd3859d27)
 
 Here is an example of a the layout - please note the white background would be transparent and your OBS video source would take it's place.
+
 ![image](https://github.com/user-attachments/assets/7ab21ae8-3578-4e79-af5f-bc27a51467a2)
 
 
