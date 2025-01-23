@@ -2,7 +2,7 @@ Welcome to the CueSport-Scoreboard wiki!
 
 If you like my modifications and use the plugin, feel free to donate!
 
-
+<a href="https://www.buymeacoffee.com/iainmacleod" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 10px !important;width: 10px !important;" ></a>
 
 Using the following control panel, you can customize a web-overlay for your OBS streams, allowing you to keep an active scoreboard for your games.
 
