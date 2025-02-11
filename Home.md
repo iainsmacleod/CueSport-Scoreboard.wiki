@@ -1,4 +1,4 @@
-# Welcome to the CueSport-Scoreboard wiki!
+# CueSport-Scoreboard Wiki!
 
 ## Thing about donating:
 
