@@ -1,10 +1,12 @@
 # Welcome to the CueSport-Scoreboard wiki!
 
+## Thing about donating:
+
 If you like my modifications and use the plugin, feel free to donate!
 
 <center><a href="https://www.buymeacoffee.com/iainmacleod" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 10px !important;width: 10px !important;" ></a></center>
 
-## Use the following steps to install and use:
+## Installation:
 
 Extract the downloaded file to the directory of your choosing e.g. home/username/obs-plugins, just make sure you know where to find it again. 
 	
