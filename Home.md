@@ -1,10 +1,37 @@
-Welcome to the CueSport-Scoreboard wiki!
+# Welcome to the CueSport-Scoreboard wiki!
 
 If you like my modifications and use the plugin, feel free to donate!
 
-<a href="https://www.buymeacoffee.com/iainmacleod" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 10px !important;width: 10px !important;" ></a>
+<center><a href="https://www.buymeacoffee.com/iainmacleod" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 10px !important;width: 10px !important;" ></a></center>
 
-Using the following control panel, you can customize a web-overlay for your OBS streams, allowing you to keep an active scoreboard for your games.
+## Use the following steps to install and use:
+
+Extract the downloaded file to the directory of your choosing e.g. home/username/obs-plugins, just make sure you know where to find it again. 
+	
+1. Click on the Docks Menu from the top menu bar and select "Custom Browser Docks".
+
+![image](https://github.com/user-attachments/assets/060598be-287f-4cd0-99f4-cabe6de47662)
+
+2. Type a name (Cuesport-Scoreboard) in the "Dock Name" box, and input the full path to "control_panel.html" in the URL box e.g., c:\users\yourname\desktop\Cuesport-Scoreboard\control_panel.html
+
+![image](https://github.com/user-attachments/assets/3609abab-8a9e-4f52-8050-876f1d69ef13)
+
+3. Click "Close"
+4. Select the scene you want the scoreboard to display and add a "Browser Source" -> "Create New" -> give it a name. click OK.
+
+![image](https://github.com/user-attachments/assets/164a80fb-64f4-431b-93b2-d6bbac834d80)
+
+5. Input the full path to "browser_source.html" in the URL box e.g., c:\users\yourname\obs-plugins\Cuesport-Scoreboard\browser_source.html")
+
+![image](https://github.com/user-attachments/assets/8e8ae87e-2a84-413a-b81c-c75d1c82d4b6)
+
+6. Set Width to 1920 and Height to 1080. 
+7. Click OK.
+
+![image](https://github.com/user-attachments/assets/96756d0b-e487-4df2-b911-5f4ce697b789)
+
+## Usage
+Now you can using the control panel, you can customize a web-overlay for your OBS streams, allowing you to keep an active scoreboard for your games.
 
 ![image](https://github.com/user-attachments/assets/7fa559f5-281d-4969-9259-938fd3859d27)
 
