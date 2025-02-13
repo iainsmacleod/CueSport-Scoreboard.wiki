@@ -41,4 +41,8 @@ Here is an example of a the layout - please note the white background would be t
 
 ![image](https://github.com/user-attachments/assets/7ab21ae8-3578-4e79-af5f-bc27a51467a2)
 
+Added ability to reposition elements: scoreboard, logo slideshow, and game information. Select source, choose interact, and move to your desired location. Refresh page or change size to return to default locations.
+
+![chrome_RdYQWPlTsw](https://github.com/user-attachments/assets/b06d5acb-e8c9-4ca5-b97f-6a5761fb45e3)
+
 
