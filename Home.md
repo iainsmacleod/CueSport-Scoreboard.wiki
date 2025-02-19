@@ -45,4 +45,11 @@ Added ability to reposition elements: scoreboard, logo slideshow, and game infor
 
 ![chrome_RdYQWPlTsw](https://github.com/user-attachments/assets/b06d5acb-e8c9-4ca5-b97f-6a5761fb45e3)
 
+Win Animation for game types!
+
+![obs64_NCViXzeAvD](https://github.com/user-attachments/assets/03ee998b-82be-4e81-bc3f-79d0bb2e2ea3)
+
+Collapsible sections for control panel to save on real estate
+
+![xXTN6kIr2n](https://github.com/user-attachments/assets/ee7ff79c-5d7b-45ec-bbd7-82379df2d053)
 
