@@ -1,55 +1,78 @@
-# CueSport-Scoreboard Wiki!
+# Overview
+This is an overlay designed for cue sports, in particular pool where there are rack based results, however the overlay could be used for darts or any other competitive game with simple scoring.
 
-## Thing about donating:
+If you would like to donate for my efforts and your usage, it would be appreciated, but not necessary:
 
-If you like my modifications and use the plugin, feel free to donate!
+[buymeacoffee.com/iainmacleod](https://www.buymeacoffee.com/iainmacleod)
 
-<center><a href="https://www.buymeacoffee.com/iainmacleod" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 10px !important;width: 10px !important;" ></a></center>
+# The overlay includes:
+* The ability to define two players, and associate a color gradient background with their name
+* Optional shot clock and extensions UI components
+* Player logos
+* Sponsor/Image slideshow, supporting up to 3 images
+* Player indicator (to show who is at the table, or who's currently playing)
+* Win animations for various game types (based on game type selection)
+* Included ball tracker for various game types
+* Ability for multiple table/instance tracking
+## Single Instance:
+![one_table](https://github.com/user-attachments/assets/96365029-2cc0-4e21-aaf8-7dc3acea437e)
 
-## Installation:
+## Multiple Instances:
+![two_tables](https://github.com/user-attachments/assets/495fbe84-43e3-4fd1-a702-b7224ba2bdd3)
 
-Extract the downloaded file to the directory of your choosing e.g. home/username/obs-plugins, just make sure you know where to find it again. 
-	
-1. Click on the Docks Menu from the top menu bar and select "Custom Browser Docks".
+To modify the overlay the user will leverage a local browser interface in OBS for control (one for each instance).
 
-![image](https://github.com/user-attachments/assets/060598be-287f-4cd0-99f4-cabe6de47662)
+# Control support:
+* Overlay display sizes (small, medium, large)
+* Control panel theme options (match OBS themes)
+* Enabling/Disabling Players/Teams
+* Player/Team Scoring
+* Player/Team color choices
+* Player logo support (with custom naming capability)
+* Enabling/Disabling Shot Clock
+* Clock and Extension controls and display
+* Displaying additional Game and Info panel
+* Custom/Sponsor logo slideshow
+* Player indicator toggle
+* Collapsible configuration sections
+* Select cue-ball game type
+* Enable/Disable win animations
+* Ball tracker enable/disable
 
-2. Type a name (Cuesport-Scoreboard) in the "Dock Name" box, and input the full path to "control_panel.html" in the URL box e.g., c:\users\yourname\desktop\Cuesport-Scoreboard\control_panel.html
+# Installation Guide
+1. Extract the downloaded zip file to the directory of your choosing e.g. home/username/obs-plugins, just make sure you know where to find it again.
+2. Click on the Docks Menu from the top menu bar of OBS and select "Custom Browser Docks".
+3. Type a name (CueSport-Scoreboard) in the "Dock Name" box, and input the full path to "control_panel.html" in the URL box e.g., c:\users\yourname\desktop\Cuesport-Scoreboard\control_panel.html.
+4. This forms the control panel for the overlay that will be implemented later, as a browser under sources.
+5. (Optional) If you are going to use multiple instances in a single stream make sure to add a query at the end of the URL e.g., ?instance=table1 (as seen in the image below, only needed when using multiple instances)
+![dock_sources](https://github.com/user-attachments/assets/c3e4009a-41e4-4d74-b41d-a367ccc1592b)
 
-![image](https://github.com/user-attachments/assets/3609abab-8a9e-4f52-8050-876f1d69ef13)
+6. Click "Close"
 
-3. Click "Close"
-4. Select the scene you want the scoreboard to display and add a "Browser Source" -> "Create New" -> give it a name. click OK.
+7. Select the scene you want the scoreboard to display and add a "Browser Source" -> "Create New" -> give it a name. click OK.
+8. Input the full path to "browser_source.html" in the URL box e.g., c:\users\yourname\obs-plugins\Cuesport-Scoreboard\browser_source.html"). Again, if using multiple instances, add ?instance=game4 at he end of the URL definition (as seen in the image)
+![browser_source](https://github.com/user-attachments/assets/38b7162e-4d63-479f-91bb-cfa102d49df9)
 
-![image](https://github.com/user-attachments/assets/164a80fb-64f4-431b-93b2-d6bbac834d80)
+9. Set Width to 1920 and Height to 1080.
+10. Click OK.
+11. You now have a control panel and associated browser overlay, or multiple if you choose to use instances.
+12. In the event you need to clear the locally stored data, utilize the reset data button for an instance or all instances.
+![reset_data](https://github.com/user-attachments/assets/136625db-4b5d-4dcd-8d02-71140c90f084)
 
-5. Input the full path to "browser_source.html" in the URL box e.g., c:\users\yourname\obs-plugins\Cuesport-Scoreboard\browser_source.html")
+# Extended Features Notes
 
-![image](https://github.com/user-attachments/assets/8e8ae87e-2a84-413a-b81c-c75d1c82d4b6)
+Ability to reposition elements within the space: scoreboard, logo slideshow, and game information. Select source, choose interact, and move to your desired location. Refresh page or change size to return to default locations.
 
-6. Set Width to 1920 and Height to 1080. 
-7. Click OK.
+![interact](https://github.com/user-attachments/assets/10556a5f-718b-4916-8060-2e4ae7acfbbb)
 
-![image](https://github.com/user-attachments/assets/96756d0b-e487-4df2-b911-5f4ce697b789)
+Ability to use custom win animations, specific to cue-ball games (8,9, and 10-ball, default is 8-ball).
 
-## Usage
-Now you can using the control panel, you can customize a web-overlay for your OBS streams, allowing you to keep an active scoreboard for your games.
+![animation](https://github.com/user-attachments/assets/80784fcd-2513-46d8-9343-05fd3f1f981c)
 
-![image](https://github.com/user-attachments/assets/7fa559f5-281d-4969-9259-938fd3859d27)
+Collapsible sections of the control panel to save on UI real-estate.
 
-Here is an example of a the layout - please note the white background would be transparent and your OBS video source would take it's place.
+![collapsible_sections](https://github.com/user-attachments/assets/1e106b3d-fef3-4f9d-82f7-fac94284b6c3)
 
-![image](https://github.com/user-attachments/assets/7ab21ae8-3578-4e79-af5f-bc27a51467a2)
+Ball tracker that displays appropriate balls based on game type chosen, and allows for vertical or horizontal display.
 
-Added ability to reposition elements: scoreboard, logo slideshow, and game information. Select source, choose interact, and move to your desired location. Refresh page or change size to return to default locations.
-
-![chrome_RdYQWPlTsw](https://github.com/user-attachments/assets/b06d5acb-e8c9-4ca5-b97f-6a5761fb45e3)
-
-Win Animation for game types!
-
-![obs64_NCViXzeAvD](https://github.com/user-attachments/assets/03ee998b-82be-4e81-bc3f-79d0bb2e2ea3)
-
-Collapsible sections for control panel to save on real estate
-
-![xXTN6kIr2n](https://github.com/user-attachments/assets/ee7ff79c-5d7b-45ec-bbd7-82379df2d053)
-
+![ball_tracker](https://github.com/user-attachments/assets/45ed3af6-f689-473d-b32b-3e0d9bec0741)
