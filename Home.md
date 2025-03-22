@@ -71,7 +71,7 @@ Ability to use custom win animations, specific to cue-ball games (8,9, and 10-ba
 
 Collapsible sections of the control panel to save on UI real-estate.
 
-![collapsible_sections](https://github.com/user-attachments/assets/1e106b3d-fef3-4f9d-82f7-fac94284b6c3)
+![collapsible_groups](https://github.com/user-attachments/assets/99e08898-5671-4ab1-b7c1-7b91e51195b1)
 
 Ball tracker that displays appropriate balls based on game type chosen, and allows for vertical or horizontal display.
 
