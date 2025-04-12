@@ -15,10 +15,12 @@ If you would like to donate for my efforts and your usage, it would be appreciat
 * Included ball tracker for various game types
 * Ability for multiple table/instance tracking
 ## Single Instance:
-![one_table](https://github.com/user-attachments/assets/96365029-2cc0-4e21-aaf8-7dc3acea437e)
+
+![single table](https://github.com/user-attachments/assets/b3ac40de-0477-41da-ab04-3b4384064760)
 
 ## Multiple Instances:
-![two_tables](https://github.com/user-attachments/assets/495fbe84-43e3-4fd1-a702-b7224ba2bdd3)
+
+![multi table](https://github.com/user-attachments/assets/0b0a38eb-9168-4256-83a3-155d47ac4a1c)
 
 To modify the overlay the user will leverage a local browser interface in OBS for control (one for each instance).
 
@@ -34,7 +36,7 @@ To modify the overlay the user will leverage a local browser interface in OBS fo
 * Displaying additional Game and Info panel
 * Custom/Sponsor logo slideshow
 * Player indicator toggle
-* Collapsible configuration sections
+* Tabbed configuration sections
 * Select cue-ball game type
 * Enable/Disable win animations
 * Ball tracker enable/disable
@@ -45,12 +47,14 @@ To modify the overlay the user will leverage a local browser interface in OBS fo
 3. Type a name (CueSport-Scoreboard) in the "Dock Name" box, and input the full path to "control_panel.html" in the URL box e.g., c:\users\yourname\desktop\Cuesport-Scoreboard\control_panel.html.
 4. This forms the control panel for the overlay that will be implemented later, as a browser under sources.
 5. (Optional) If you are going to use multiple instances in a single stream make sure to add a query at the end of the URL e.g., ?instance=table1 (as seen in the image below, only needed when using multiple instances)
+
 ![dock_sources](https://github.com/user-attachments/assets/c3e4009a-41e4-4d74-b41d-a367ccc1592b)
 
 6. Click "Close"
 
 7. Select the scene you want the scoreboard to display and add a "Browser Source" -> "Create New" -> give it a name. click OK.
 8. Input the full path to "browser_source.html" in the URL box e.g., c:\users\yourname\obs-plugins\Cuesport-Scoreboard\browser_source.html"). Again, if using multiple instances, add ?instance=game4 at he end of the URL definition (as seen in the image)
+
 ![browser_source](https://github.com/user-attachments/assets/38b7162e-4d63-479f-91bb-cfa102d49df9)
 
 9. Set Width to 1920 and Height to 1080.
@@ -63,16 +67,16 @@ To modify the overlay the user will leverage a local browser interface in OBS fo
 
 Ability to reposition elements within the space: scoreboard, logo slideshow, and game information. Select source, choose interact, and move to your desired location. Refresh page or change size to return to default locations.
 
-![interact](https://github.com/user-attachments/assets/10556a5f-718b-4916-8060-2e4ae7acfbbb)
+![interact](https://github.com/user-attachments/assets/44ef2638-7d73-4622-b69c-a2bdd76bacc7)
 
 Ability to use custom win animations, specific to cue-ball games (8,9, and 10-ball, default is 8-ball).
 
 ![animation](https://github.com/user-attachments/assets/80784fcd-2513-46d8-9343-05fd3f1f981c)
 
-Collapsible sections of the control panel to save on UI real-estate.
+Tabbed sections of the control panel to save on UI real-estate.
 
-![collapsible_groups](https://github.com/user-attachments/assets/99e08898-5671-4ab1-b7c1-7b91e51195b1)
+![chrome_XFjxvM07oY](https://github.com/user-attachments/assets/88052d59-9bf8-4e9a-bab8-d9ccde667b34)
 
 Ball tracker that displays appropriate balls based on game type chosen, and allows for vertical or horizontal display.
 
-![ball_tracker](https://github.com/user-attachments/assets/45ed3af6-f689-473d-b32b-3e0d9bec0741)
+![ball tracker](https://github.com/user-attachments/assets/e9bccba6-65fb-434d-ba94-c87c8e0e7df0)
