@@ -1,82 +1,64 @@
-# Overview
-This is an overlay designed for cue sports, in particular pool where there are rack based results, however the overlay could be used for darts or any other competitive game with simple scoring.
+# CueSport Scoreboard Wiki
 
-If you would like to donate for my efforts and your usage, it would be appreciated, but not necessary:
+Practical setup and usage guides for **CueSport Scoreboard** (OBS control panel + browser source) and optional **CueSport Scoreboard Cloud**.
 
-[buymeacoffee.com/iainmacleod](https://www.buymeacoffee.com/iainmacleod)
+**Current product version:** 8.2.0
 
-# The overlay includes:
-* The ability to define two players, and associate a color gradient background with their name
-* Optional shot clock and extensions UI components
-* Player logos
-* Sponsor/Image slideshow, supporting up to 3 images
-* Player indicator (to show who is at the table, or who's currently playing)
-* Win animations for various game types (based on game type selection)
-* Included ball tracker for various game types
-* Ability for multiple table/instance tracking
-## Single Instance:
+## Start here
 
-![single table](https://github.com/user-attachments/assets/b3ac40de-0477-41da-ab04-3b4384064760)
+| Goal | Guide |
+|------|--------|
+| Install the OBS dock and on-stream overlay | [Getting Started with OBS](Getting-Started-OBS) |
+| Run a match from the control panel | [Control Panel](Control-Panel) |
+| Understand scoring per game type | [Scoring & Game Types](Scoring-and-Game-Types) |
+| Track players and match history locally | [Player Statistics](Player-Statistics) |
+| Instant replay from OBS | [Instant Replay](Instant-Replay) |
+| Shot clock and OBS hotkeys | [Shot Clock & Hotkeys](Shot-Clock-and-Hotkeys) |
+| Remote scoring / dashboard / guests | [Cloud Overview](Cloud-Overview) |
+| Use the managed Cloud service | [Cloud Hosted Setup](Cloud-Hosted-Setup) |
+| Run your own Cloud backend | [Cloud Self-Hosted Setup](Cloud-Self-Hosted-Setup) |
+| Dashboard, mobile, Dock Keys, guests | [Cloud Dashboard, Mobile & Guests](Cloud-Dashboard-Mobile-Guests) |
+| List your stream publicly | [Stream Promotion](Stream-Promotion) |
+| Multiple tables on one PC | [Multiple Tables](Multiple-Tables) |
+| Common problems | [Troubleshooting](Troubleshooting) |
 
-## Multiple Instances:
+## What is CueSport Scoreboard?
 
-![multi table](https://github.com/user-attachments/assets/0b0a38eb-9168-4256-83a3-155d47ac4a1c)
+Two HTML pages that talk to each other (and optionally to OBS and Cloud):
 
-To modify the overlay the user will leverage a local browser interface in OBS for control (one for each instance).
+| Piece | File | Role |
+|--------|------|------|
+| **Control panel** | `control_panel.html` | OBS Custom Browser Dock — scores, names, clock, replay, Cloud, stats |
+| **Overlay** | `browser_source.html` | OBS Browser Source — what viewers see (best at **1920×1080**) |
 
-# Control support:
-* Overlay display sizes (small, medium, large)
-* Control panel theme options (match OBS themes)
-* Enabling/Disabling Players/Teams
-* Player/Team Scoring
-* Player/Team color choices
-* Player logo support (with custom naming capability)
-* Enabling/Disabling Shot Clock
-* Clock and Extension controls and display
-* Displaying additional Game and Info panel
-* Custom/Sponsor logo slideshow
-* Player indicator toggle
-* Tabbed configuration sections
-* Select cue-ball game type
-* Enable/Disable win animations
-* Ball tracker enable/disable
+Local play does **not** require CueSport Scoreboard Cloud. Cloud is optional for remote phones, a web dashboard, guest scorers, cloud match history, and live-stream discovery.
 
-# Installation Guide
-1. Extract the downloaded zip file to the directory of your choosing e.g. home/username/obs-plugins, just make sure you know where to find it again.
-2. Click on the Docks Menu from the top menu bar of OBS and select "Custom Browser Docks".
-3. Type a name (CueSport-Scoreboard) in the "Dock Name" box, and input the full path to "control_panel.html" in the URL box e.g., c:\users\yourname\desktop\Cuesport-Scoreboard\control_panel.html.
-4. This forms the control panel for the overlay that will be implemented later, as a browser under sources.
-5. (Optional) If you are going to use multiple instances in a single stream make sure to add a query at the end of the URL e.g., ?instance=table1 (as seen in the image below, only needed when using multiple instances)
+## How local scoring works
 
-![dock_sources](https://github.com/user-attachments/assets/c3e4009a-41e4-4d74-b41d-a367ccc1592b)
+1. You change something in the dock (name, score, clock, etc.).
+2. The dock saves state in **localStorage** and sends a **BroadcastChannel** message.
+3. The overlay updates from that message (and from localStorage on load).
+4. **Instant replay** and **stream promotion** also use **OBS WebSocket**.
+5. **Player statistics** live separately in **IndexedDB** (`cuesport_stats`).
 
-6. Click "Close"
+## How Cloud fits in
 
-7. Select the scene you want the scoreboard to display and add a "Browser Source" -> "Create New" -> give it a name. click OK.
-8. Input the full path to "browser_source.html" in the URL box e.g., c:\users\yourname\obs-plugins\Cuesport-Scoreboard\browser_source.html"). Again, if using multiple instances, add ?instance=game4 at he end of the URL definition (as seen in the image)
+```text
+Phone / guest / dashboard     Cloud relay          OBS dock (authority)
+        |                          |                        |
+        |----- command ----------->|----- relay ----------->|
+        |                          |<---- state publish ----|
+        |<---- live state ---------|                        |
+```
 
-![browser_source](https://github.com/user-attachments/assets/38b7162e-4d63-479f-91bb-cfa102d49df9)
+The **OBS dock remains the scoring authority**. Mobile and guest clients send commands; the dock runs the same logic as clicking the control panel, then publishes updated state back out.
 
-9. Set Width to 1920 and Height to 1080.
-10. Click OK.
-11. You now have a control panel and associated browser overlay, or multiple if you choose to use instances.
-12. In the event you need to clear the locally stored data, utilize the reset data button for an instance or all instances.
-![reset_data](https://github.com/user-attachments/assets/136625db-4b5d-4dcd-8d02-71140c90f084)
+## Related docs in the repo
 
-# Extended Features Notes
+- Root [README](https://github.com/iainsmacleod/CueSport-Scoreboard/blob/main/README.md) — full reference
+- [backend/README](https://github.com/iainsmacleod/CueSport-Scoreboard/blob/main/backend/README.md) — Cloud server, env vars, Docker
+- [Release notes](https://github.com/iainsmacleod/CueSport-Scoreboard/blob/main/docs/release-notes/8.2.0/RELEASE_NOTES.md) — what changed in 8.2.0
 
-Ability to reposition elements within the space: scoreboard, logo slideshow, and game information. Select source, choose interact, and move to your desired location. Refresh page or change size to return to default locations.
+## Publishing this wiki
 
-![interact](https://github.com/user-attachments/assets/44ef2638-7d73-4622-b69c-a2bdd76bacc7)
-
-Ability to use custom win animations, specific to cue-ball games (8,9, and 10-ball, default is 8-ball).
-
-![animation](https://github.com/user-attachments/assets/80784fcd-2513-46d8-9343-05fd3f1f981c)
-
-Tabbed sections of the control panel to save on UI real-estate.
-
-![chrome_XFjxvM07oY](https://github.com/user-attachments/assets/88052d59-9bf8-4e9a-bab8-d9ccde667b34)
-
-Ball tracker that displays appropriate balls based on game type chosen, and allows for vertical or horizontal display.
-
-![ball tracker](https://github.com/user-attachments/assets/e9bccba6-65fb-434d-ba94-c87c8e0e7df0)
+Source files live in `docs/wiki/` in the main repository. See [Publishing](Publishing) to push them to the GitHub Wiki.
