@@ -6,16 +6,16 @@ Use the managed service at **[cuesport.macleod.systems](https://cuesport.macleod
 
 1. Install the OBS control panel and browser source — [Getting Started with OBS](Getting-Started-OBS).
 2. Have a Google account ready for sign-in.
-3. Know which plan you need (seats = Dock Keys = tables):
+3. Know which plan you need (Dock Keys for OBS tables; ad-hoc for dockless scoring seats):
 
-| Plan | Dock keys (tables) | Notes |
-|------|--------------------|-------|
-| **Streamer** | 2 | Card-required free trial, then monthly |
-| **Tournament Organizer** | 5 | Bills immediately |
-| **League Director** | 10 | Bills immediately |
-| **Network Organization** | 25 | Contact only |
+| Plan | Dock keys | Ad-hoc tables | Notes |
+|------|-----------|---------------|-------|
+| **Streamer** | 2 | 2 | Card-required free trial, then monthly |
+| **Tournament Organizer** | 5 | 5 | Bills immediately |
+| **League Director** | 10 | 10 | Bills immediately |
+| **Network Organization** | 25 | 25 | Contact only |
 
-Caps include mobile + guest connections per table (see the dashboard billing UI for current limits).
+Caps also include mobile + guest connections per table (see the dashboard billing UI for current limits).
 
 ## 1. Create your account
 
@@ -24,6 +24,8 @@ Caps include mobile + guest connections per table (see the dashboard billing UI 
 3. New accounts start inactive until you choose a plan (or receive complimentary access from support).
 4. Complete Stripe Checkout for your plan and accept the Terms / Privacy when prompted.
 5. Manage payment and cancellation later via **Account** → Stripe Customer Portal.
+
+**Plan changes:** Upgrading keeps your Dock Keys and ad-hoc tables. **Downgrading** to a plan with fewer seats immediately revokes all OBS Dock Keys and deletes all ad-hoc tables — recreate seats under the new limits. Match history is kept.
 
 ## 2. Create an OBS Dock Key
 
