@@ -2,7 +2,7 @@
 
 **CueSport Scoreboard Cloud** is optional. Local OBS scoring works without it. Cloud adds remote phones, a web dashboard, guest scorers, cloud match history, and public live-stream discovery.
 
-Managed service: [cuesport.macleod.systems](https://cuesport.macleod.systems)  
+Managed service: [cuesportscoreboard.com](https://cuesportscoreboard.com)  
 Self-host: free (GPL) via the included [`backend/`](https://github.com/iainsmacleod/CueSport-Scoreboard/tree/main/backend)
 
 ## Architecture
@@ -26,9 +26,9 @@ Mobile and guest clients send commands; the dock runs the same logic as clicking
 | **Dashboard** | `/dashboard` | Live tables, Dock Keys, account, cloud Stats |
 | **Mobile control** | `/m/{room_id}` | Full remote for signed-in operators |
 | **Guest control** | `/g/{token}` | Focused scoring link / QR (limited permissions) |
-| **Live Streams** | `/` or `/streams` | Public list of promoted streams |
+| **Shared Streams** | `/#streams` (also `/streams`) | Homepage tab listing promoted live streams |
 
-Also: cloud match history and player statistics, guest link create/revoke, and connection gating.
+Also: cloud match history and player statistics, [public player pages and event leaderboard shares](Cloud-Public-Stats), guest link create/revoke, and connection gating.
 
 ## Hosted vs self-hosted
 
